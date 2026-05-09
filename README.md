@@ -76,6 +76,8 @@ The project uses the **PathLinker 2018 Human Weighted PPI Dataset**, which conta
 
 # 📂 Project Features
 
+---
+
 ## 1️⃣ Top 30 Hub Proteins Extraction
 
 The project identifies the most connected proteins in the network using degree centrality.
@@ -305,6 +307,7 @@ or run individual modules separately.
 
 ---
 
+
 ## 📂 Project Structure
 
 ```text
@@ -327,28 +330,39 @@ or run individual modules separately.
 ├── id_mapping.py             # Multi-threaded Tkinter GUI
 ├── adjacency_matrix.py       # Sparse matrix serialization
 └── utils.py                  # Shared helper functions
+```
 
 ---
 
+# 👨‍💻 Team Contributions
 
-👨‍💻 Team Contributions
-Task	Member
-Single Protein Neighborhood Extraction	Basma Mohamed
-Shortest Path Signal Tracking	Rehab Marzouk
-Top 30 Hub Proteins Visualization	Salma Ali
-Degree Distribution & Ranking	Lyan Ahmed
-Shared Contributions
-KEGG Pathway Enrichment
-Ego Network Analysis
-GUI Development
-Sparse Matrix Conversion
-Dataset Preparation
-Final Report Writing
-📚 References
-Ritz et al., PathLinker: multiple routing of pathways from diverse signaling networks, 2016.
-Hagberg et al., Exploring network structure, dynamics, and function using NetworkX, 2008.
-Kanehisa & Goto, KEGG: Kyoto Encyclopedia of Genes and Genomes, 2000.
-UniProt Consortium, UniProt: the universal protein knowledgebase, 2021.
-✅ Conclusion
+| Task                                   | Member        |
+| -------------------------------------- | ------------- |
+| Single Protein Neighborhood Extraction | Basma Mohamed |
+| Shortest Path Signal Tracking          | Rehab Marzouk |
+| Top 30 Hub Proteins Visualization      | Salma Ali     |
+| Degree Distribution & Ranking          | Lyan Ahmed    |
 
-This project demonstrates a full computational framework for analyzing biological interaction networks using graph theory and bioinformatics methodologies. By integrating topological analysis, biological enrichment, dynamic visualization, and efficient sparse computation, the pipeline transforms large-scale interactome da
+### Shared Contributions
+
+* KEGG Pathway Enrichment
+* Ego Network Analysis
+* GUI Development
+* Sparse Matrix Conversion
+* Dataset Preparation
+* Final Report Writing
+
+---
+
+# 📚 References
+
+1. Ritz et al., *PathLinker: multiple routing of pathways from diverse signaling networks*, 2016.
+2. Hagberg et al., *Exploring network structure, dynamics, and function using NetworkX*, 2008.
+3. Kanehisa & Goto, *KEGG: Kyoto Encyclopedia of Genes and Genomes*, 2000.
+4. UniProt Consortium, *UniProt: the universal protein knowledgebase*, 2021.
+
+---
+
+# ✅ Conclusion
+
+This project demonstrates a full computational framework for analyzing biological interaction networks using graph theory and bioinformatics methodologies. By integrating topological analysis, biological enrichment, dynamic visualization, and efficient sparse computation, the pipeline transforms large-scale interactome data into meaningful biological insights suitable for research and future machine learning applications.
