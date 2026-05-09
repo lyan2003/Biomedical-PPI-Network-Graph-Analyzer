@@ -305,22 +305,28 @@ or run individual modules separately.
 
 ---
 
-# 📁 Suggested Project Structure
+## 📂 Project Structure
 
 ```text
-project/
-│
-├── data/
-├── outputs/
-├── visualizations/
-├── reports/
-├── gui/
-├── scripts/
-│
-├── main.py
-├── requirements.txt
-└── README.md
-```
+├── dataset/                  # Source PathLinker 2018 weighted network
+├── outputs/                  # Generated reports and visualizations
+│   ├── adjacency_matrix_preview.txt
+│   ├── given_set_degrees_ranked.txt
+│   ├── kegg_p53_signaling_pathway.png
+│   ├── matrix_nodes_mapping.txt
+│   ├── P62805_connections.txt
+│   ├── pathway_visualization.png
+│   └── shortest_paths_results.txt
+├── .venv/                    # Virtual environment
+├── graph_construction.py     # Global network building logic
+├── kegg_pathway_analysis.py  # Enrichment analysis & API mapping
+├── ego_network_pathway.py    # Localized ego network extraction
+├── shortest_paths.py         # Signal tracking algorithms
+├── node_connectivity.py      # Upstream/Downstream analysis
+├── degree_analysis.py        # Stochastic sampling & histograms
+├── id_mapping.py             # Multi-threaded Tkinter GUI
+├── adjacency_matrix.py       # Sparse matrix serialization
+└── utils.py                  # Shared helper functions
 
 ---
 
