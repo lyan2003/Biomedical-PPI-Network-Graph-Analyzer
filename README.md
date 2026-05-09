@@ -75,7 +75,18 @@ The project uses the **PathLinker 2018 Human Weighted PPI Dataset**, which conta
 ---
 
 # 📂 Project Features
-
+project/
+│
+├── data/
+├── outputs/
+├── visualizations/
+├── reports/
+├── gui/
+├── scripts/
+│
+├── main.py
+├── requirements.txt
+└── README.md
 ---
 
 ## 1️⃣ Top 30 Hub Proteins Extraction
