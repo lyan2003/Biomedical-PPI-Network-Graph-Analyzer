@@ -66,6 +66,7 @@ The project uses the **PathLinker 2018 Human Weighted PPI Dataset**, which conta
 * `NumPy`
 * `Requests`
 * `Tkinter`
+* `Pandas`
 
 ### APIs
 
