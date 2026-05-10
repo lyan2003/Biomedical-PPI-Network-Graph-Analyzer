@@ -102,6 +102,13 @@ def main():
 
     # Optimize layout spacing
     plt.tight_layout()
+    
+    # 1. Create the 'outputs' directory if it doesn't already exist
+    os.makedirs("outputs", exist_ok=True)
+    
+    # 2. Define the path and save the figure (high resolution dpi=300)
+    output_path = os.path.join("outputs", "top_30_hubs.png")
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
 
     # Display the graph
     plt.show()
