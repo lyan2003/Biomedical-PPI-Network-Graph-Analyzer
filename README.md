@@ -191,8 +191,7 @@ This project was developed under the academic supervision of Dr. Ibrahim Youssef
 | **Top 30 Hub Proteins Extraction and Visualization** | Salma Ali |
 | **Degree Distribution and Hub Ranking** | Lyan Ahmed (You) |
 
-### Joint Collaborative Operations
-All team members contributed equally to the development of the Multi-threaded ID Conversion GUI, Unweighted Adjacency Matrix Conversion, Ego Network Extraction, Pathway Enrichment Analysis via KEGG API, Dataset Preparation, and Final Report Drafting.
+
 ### Joint Collaborative Operations
 
 All team members contributed equally to the development of the Multi-threaded ID Conversion GUI, Unweighted Adjacency Matrix Conversion, Ego Network Extraction, Pathway Enrichment Analysis via KEGG API, Dataset Preparation, and Final Report Drafting.
