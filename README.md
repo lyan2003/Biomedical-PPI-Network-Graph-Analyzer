@@ -1,369 +1,205 @@
-# Topological and Biological Analysis of Human Protein-Protein Interaction (PPI) Networks
+# Biomedical Human Protein-Protein Interaction Network Graph Analyzer
 
-A comprehensive bioinformatics project focused on analyzing large-scale human Protein-Protein Interaction (PPI) networks using graph theory, biological pathway enrichment, and computational visualization techniques.
-
----
-
-## 📌 Project Overview
-
-Protein-Protein Interaction (PPI) networks are fundamental for understanding cellular behavior, signaling cascades, and biological organization.
-This project builds a complete computational pipeline to analyze a weighted human interactome dataset using advanced graph-theoretic and biological analysis methods.
-
-The project combines:
-
-* Network topology analysis
-* Biological pathway enrichment
-* Signal propagation tracking
-* Hub protein extraction
-* Degree distribution analysis
-* Multi-threaded biological ID mapping
-* Sparse adjacency matrix generation
-
-The implementation was developed using Python and several scientific computing libraries including NetworkX, Matplotlib, SciPy, and Tkinter.
+A graph-theoretic computational biology pipeline engineered to analyze, visualize, and profile large-scale directed and weighted human Protein-Protein Interaction (PPI) networks. Utilizing the PathLinker 2018 human interactome, this suite maps experimental confidence scores onto topological graph properties, tracks acyclic molecular signal transduction routes, extracts localized signaling cascading hubs, bridges cross-database identifier discrepancies, and runs an asynchronous desktop user interface for multi-threaded biological data translation.
 
 ---
 
-## 🎯 Objectives
+## Technical Pipeline Architecture
 
-The project aims to:
-
-* Analyze large-scale human PPI datasets
-* Detect highly connected hub proteins
-* Simulate biological signaling propagation
-* Identify enriched KEGG pathways
-* Track shortest biological signal paths
-* Analyze local protein neighborhoods
-* Visualize network structures effectively
-* Convert biological identifiers dynamically
-* Export graph topology into machine-learning-friendly formats
-
----
-
-## 🧬 Dataset
-
-The project uses the **PathLinker 2018 Human Weighted PPI Dataset**, which contains experimentally validated protein interactions.
-
-### Dataset Characteristics
-
-* Weighted directed graph
-* ~18,000 proteins
-* Interaction confidence scores
-* UniProt protein identifiers
-
----
-
-## ⚙️ Technologies & Libraries
-
-### Programming Language
-
-* Python 3
-
-### Core Libraries
-
-* `NetworkX`
-* `Matplotlib`
-* `SciPy`
-* `NumPy`
-* `Requests`
-* `Tkinter`
-* `Pandas`
-
-### APIs
-
-* KEGG REST API
-* UniProt REST API
-
----
-
-# 📂 Project Features
-
----
-
-## 1️⃣ Top 30 Hub Proteins Extraction
-
-The project identifies the most connected proteins in the network using degree centrality.
-
-### Process
-
-* Sort proteins by connectivity degree
-* Extract top 30 hubs
-* Build a subgraph
-* Visualize interactions using spring layout
-
-### Visualization Features
-
-* Edge color represents interaction confidence
-* High-confidence edges appear darker
-* Clear clustered hub representation
-
-### Algorithms Used
-
-* Degree ranking
-* Subgraph extraction
-* Spring layout visualization
-
----
-
-## 2️⃣ Ego Network Analysis
-
-Ego networks simulate biological signal propagation around a central protein.
-
-### Features
-
-* Radius-1: direct interactors
-* Radius-2: secondary interactors
-* Mimics multi-step signaling cascades
-
-### Biological Importance
-
-This helps reconstruct signaling pathways embedded inside the global interactome.
-
----
-
-## 3️⃣ KEGG Pathway Enrichment Analysis
-
-The project dynamically analyzes biological pathways using the KEGG REST API.
-
-### Pipeline
-
-* Retrieve pathway proteins
-* Map KEGG/Entrez IDs to UniProt IDs
-* Compute pathway coverage percentage
-* Detect the most enriched pathway
-
-### Key Technical Challenge
-
-KEGG uses Entrez IDs while the dataset uses UniProt IDs.
-A custom mapping pipeline was implemented to bridge this mismatch.
-
-### Output
-
-* Winning pathway visualization
-* Isolated node filtering
-* Coverage statistics
-
----
-
-## 4️⃣ Shortest Path Signal Tracking
-
-Tracks biological signal transduction between source and target proteins.
-
-### Implemented Features
-
-* All shortest paths extraction
-* Interaction weight retrieval
-* Total path score calculation
-* Path serialization to text files
-
-### Output Includes
-
-* Directed pathway visualization
-* Edge weight labels
-* Structured molecular route reports
-
-### Example
+The application operates as a modular bioinformatics pipeline capable of digesting dense interaction matrices and distilling actionable biological insights through targeted sub-sampling and API communication modules.
 
 ```text
-O15530 -> O00141 -> P42336
-Total Score = 1.2423
++---------------------------------------------------------------------------------------+
+|                               GLOBAL PATHLINKER INTERACTOME                           |
+|                    (~18,000 Nodes, Directed Confidences, UniProt Accessions)          |
++---------------------------------------------------------------------------------------+
+                                           |
+         +---------------------------------+---------------------------------+
+         |                                 |                                 |
+         v                                 v                                 v
++-----------------------+       +-----------------------+       +-----------------------+
+|  TOPOLOGICAL ANALYSIS |       |   PATHWAY ENRICHMENT  |       |  SERIALIZATION & GUI  |
+| - graph_construction  |       | - kegg_pathway        |       | - id_mapping (GUI)    |
+| - ego_network_pathway |       | - node_connectivity   |       | - adjacency_matrix    |
+| - degree_analysis     |       | - shortest_paths      |       | - utils (Helpers)     |
++-----------------------+       +-----------------------+       +-----------------------+
+         |                                 |                                 |
+         +---------------------------------+---------------------------------+
+                                           |
+                                           v
++---------------------------------------------------------------------------------------+
+|                                   OUTPUT GENERATION                                   |
+|               (Statistical Reports, Vector Maps, Compressed Sparse Matrices)          |
++---------------------------------------------------------------------------------------+
+
 ```
 
 ---
 
-## 5️⃣ Single Protein Neighborhood Analysis
+## Technical Feature Implementation Matrix
 
-Analyzes local incoming and outgoing interactions for a target protein.
+### 1. Global Network Construction and Macro Topology (graph_construction.py)
 
-### Metrics
+This module isolates the primary topological skeleton of the interactome. It programmatically filters the most highly connected elements to map out the Top 30 Central Hubs. The structural clusters are arranged via an optimized Fruchterman-Reingold layout algorithm (spring layout) with a customized expansion constraint to prevent node occlusion. Experimental confidence indices are translated into visual edge weights mapped onto continuous color gradients.
 
-* Total Degree
-* In-Degree
-* Out-Degree
+### 2. Functional Enrichment and Cross-Database Mapping (kegg_pathway_analysis.py)
 
-### Visualization Encoding
+Establishes a direct bridge to the remote KEGG REST API to ingest dynamic biological pathway properties. It executes an on-the-fly identifier translation mechanism that maps human Entrez gene identifiers onto standardized UniProt accession numbers. The module screens the sub-sampled graph to determine structural coverage ratios and automatically purges unlinked isolated nodes before parsing the active network.
 
-| Node Type        | Color  |
-| ---------------- | ------ |
-| Target Protein   | Red    |
-| Incoming Signals | Blue   |
-| Outgoing Signals | Green  |
-| Bidirectional    | Purple |
+### 3. Localized Signal Isolation (ego_network_pathway.py)
 
-### Generated Outputs
+Extracts local neighborhoods (Ego Networks) centered around key target regulatory proteins, such as P04637 (p53), bounded by an operational radius of two degrees ($r=2$). This extraction strategy allows the visualization of multi-step downstream and upstream signaling cascades that are typically masked within the massive global interactome matrix.
 
-* Structured interaction reports
-* Direction-aware visualizations
+### 4. Acyclic Molecular Route Optimization (shortest_paths.py)
 
----
+Determines direct, loop-free signal propagation routes between user-specified source and target protein nodes using directional shortest path algorithms. The execution engine computes the cumulative structural viability score across all available parallel pathways and serializes step-by-step molecular traversal reports into flat text files.
 
-## 6️⃣ Degree Distribution & Hub Ranking
+### 5. Neighborhood Directional Sorting (node_connectivity.py)
 
-The project performs stochastic topological analysis on sampled proteins.
+Dissects local neighborhood boundaries for specific target proteins (such as P62805). It differentiates purely upstream signal suppliers from downstream functional substrates by evaluating the mathematical in-degree and out-degree vectors of the graph, storing sorted relational arrays for biological analysis.
 
-### Features
+### 6. Stochastic Sampling and Connectivity Profiling (degree_analysis.py)
 
-* Random node sampling
-* Degree ranking
-* Histogram generation
-* Scale-free topology analysis
+Performs uniform random sampling across the active database nodes to construct empirical degree distributions. By generating frequency histograms, this script provides the statistical validation necessary to verify whether the underlying biological network conforms to the scale-free power-law models characteristic of real-world metabolic interactomes.
 
-### Observation
+### 7. Asynchronous Desktop Interface Hub (id_mapping.py)
 
-The network demonstrates a classic power-law distribution where:
+A graphical desktop client constructed with Tkinter to manage multi-target batch inquiries. To maintain interface responsiveness and prevent window freezing during heavy network communication operations, all remote database transactions targeting the UniProt web service are offloaded to asynchronous background processing threads.
 
-* Most proteins have low connectivity
-* Few proteins act as major hubs
+### 8. Compressed Memory Optimization (adjacency_matrix.py)
+
+Translates the entire structural topology of the directed graph into an unweighted binary state. To optimize system memory utilization and avoid buffer overflows associated with creating high-dimensional dense matrices, it converts the network layout into a Compressed Sparse Row (CSR) array layout via Scipy, exporting a structural text preview alongside exact node indexing maps.
 
 ---
 
-## 7️⃣ Multi-threaded UniProt ID Conversion GUI
+## Analytical and Mathematical Formulations
 
-A desktop GUI application was developed for biological ID conversion.
+### 1. Path Feasibility Summation
 
-### Features
+The biological validation metric of a given acyclic molecular signaling route $P$ containing a sequence of interacting nodes $(u, v)$ is calculated by aggregating the individual edge confidences:
 
-* Batch UniProt ID input
-* Multi-threaded API requests
-* Dynamic result visualization
-* Responsive Tkinter interface
 
-### Output
+$$S_{\text{path}} = \sum_{(u,v) \in P} w_{u,v}$$
 
-Maps UniProt IDs into readable human gene names using the UniProt API.
+Where $w_{u,v}$ represents the normalized interaction confidence factor extracted from the primary input matrix.
 
----
+### 2. Quantitative Pathway Coverage Percentage
 
-## 8️⃣ Sparse Adjacency Matrix Export
+The density representation of a target metabolic pathway within the sub-sampled database is determined by the intersection score of the node sets:
 
-The project converts the interactome into an unweighted sparse adjacency matrix.
 
-### Advantages
+$$\text{Coverage Percentage} = \left( \frac{|V_{\text{pathway}} \cap V_{\text{dataset}}|}{|V_{\text{pathway}}|} \right) \times 100\%$$
 
-* Prevents memory overflow
-* Machine-learning-ready representation
-* Efficient sparse topology storage
+### 3. Power-Law Network Scaling Bounds
 
-### Generated Files
+The scale-free nature of the interactome is verified via degree distribution analysis, confirming that the probability $P(k)$ of a node possessing $k$ connections asymptotically follows the scale-invariant distribution:
 
-* Adjacency matrix preview
-* Node index mapping file
+
+$$P(k) \sim k^{-\gamma}$$
 
 ---
 
-# 📊 Generated Outputs
+## Empirical Analytical Results and Visualizations
 
-The pipeline generates multiple outputs including:
+Below is the verified graphical and matrix visualization suite generated by the analytical execution pipeline, detailing structural alignments, scale-free histograms, and functional pathway topologies.
 
-* Hub protein visualizations
-* Ego network graphs
-* KEGG pathway visualizations
-* Shortest path diagrams
-* Degree histograms
-* Structured text reports
-* Sparse adjacency matrices
-* UniProt mapping tables
+### 1. Global Topology and Statistical Distributions
+
+### 2. Targeted Functional Pathways and Signal Cascades
 
 ---
 
-# 🧠 Biological Insights
-
-The analysis reveals several important biological properties:
-
-* Human interactomes exhibit scale-free topology
-* Certain proteins function as critical signaling hubs
-* Biological pathways can be reconstructed computationally
-* Signal propagation can be modeled through graph traversal
-* Hub proteins play central roles in cellular communication
-
----
-
-# 🚀 How to Run
-
-## 1. Clone the Repository
-
-```bash
-git clone <repository-link>
-cd <repository-folder>
-```
-
----
-
-## 2. Install Dependencies
-
-```bash
-pip install networkx matplotlib scipy numpy requests
-```
-
----
-
-## 3. Run the Scripts
-
-Example:
-
-```bash
-python main.py
-```
-
-or run individual modules separately.
-
----
-
-
-## 📂 Project Structure
+## Repository Tree Structure
 
 ```text
-├── dataset/                  # Source PathLinker 2018 weighted network
-├── outputs/                  # Generated reports and visualizations
-│   ├── adjacency_matrix_preview.txt
-│   ├── given_set_degrees_ranked.txt
-│   ├── kegg_p53_signaling_pathway.png
-│   ├── matrix_nodes_mapping.txt
-│   ├── P62805_connections.txt
-│   ├── pathway_visualization.png
-│   └── shortest_paths_results.txt
-├── .venv/                    # Virtual environment
-├── graph_construction.py     # Global network building logic
-├── kegg_pathway_analysis.py  # Enrichment analysis & API mapping
-├── ego_network_pathway.py    # Localized ego network extraction
-├── shortest_paths.py         # Signal tracking algorithms
-├── node_connectivity.py      # Upstream/Downstream analysis
-├── degree_analysis.py        # Stochastic sampling & histograms
-├── id_mapping.py             # Multi-threaded Tkinter GUI
-├── adjacency_matrix.py       # Sparse matrix serialization
-└── utils.py                  # Shared helper functions
+Biomedical-PPI-Network-Graph-Analyzer/
+├── dataset/                        # Source PathLinker 2018 weighted network
+├── outputs/                        # Generated reports and visualizations
+│   ├── adjacency_matrix_preview.txt # 20x20 binary preview matrix and verification block
+│   ├── given_set_degrees_ranked.txt # Text log of stochastic protein IDs ranked by degree
+│   ├── kegg_p53_signaling_pathway.png # Visual sub-graph graph of the p53 tumor pathway
+│   ├── matrix_nodes_mapping.txt     # Mapping key pairing matrix indices to UniProt accessions
+│   ├── P62805_connections.txt       # Upstream/Downstream sorted neighborhood text profiling
+│   ├── pathway_visualization.png    # Generalized pathway enrichment network map
+│   └── shortest_paths_results.txt   # Step-by-step routing logs with cumulative scores
+├── graph_construction.py           # Global network building logic and hub extraction
+├── kegg_pathway_analysis.py        # Enrichment analysis and KEGG REST API mapping
+├── ego_network_pathway.py          # Localized ego network extraction and radius tracking
+├── shortest_paths.py               # Signal tracking and acyclic route calculation
+├── node_connectivity.py            # Upstream/Downstream neighborhood sorting logic
+├── degree_analysis.py              # Stochastic sampling and frequency histograms
+├── id_mapping.py                   # Multi-threaded Tkinter graphical user interface
+├── adjacency_matrix.py             # Sparse matrix generation and scipy serialization
+└── utils.py                        # Shared helper functions and error handling wrappers
+
 ```
 
 ---
 
-# 👨‍💻 Team Contributions
+## Installation and Execution Guide
 
-| Task                                   | Member        |
-| -------------------------------------- | ------------- |
-| Single Protein Neighborhood Extraction | Basma Mohamed |
-| Shortest Path Signal Tracking          | Rehab Marzouk |
-| Top 30 Hub Proteins Visualization      | Salma Ali     |
-| Degree Distribution & Ranking          | Lyan Ahmed    |
+### 1. Environment Initialization
 
-### Shared Contributions
+Ensure your development environment has Python 3.8+ properly configured before establishing local dependencies:
 
-* KEGG Pathway Enrichment
-* Ego Network Analysis
-* GUI Development
-* Sparse Matrix Conversion
-* Dataset Preparation
-* Final Report Writing
+```bash
+# Clone the repository structure
+git clone [https://github.com/YOUR_USERNAME/Biomedical-PPI-Network-Graph-Analyzer.git](https://github.com/YOUR_USERNAME/Biomedical-PPI-Network-Graph-Analyzer.git)
+cd Biomedical-PPI-Network-Graph-Analyzer
+
+# Initialize virtual isolation layer
+python -m venv .venv
+source .venv/bin/activate  # Windows environment: .venv\Scripts\activate
+
+# Install optimized processing and plotting dependencies
+pip install networkx matplotlib numpy scipy requests
+
+```
+
+### 2. Execution of Computational Models
+
+To run the primary graph-theoretic analysis and generate structural output files:
+
+```bash
+python graph_construction.py
+python shortest_paths.py
+python degree_analysis.py
+
+```
+
+### 3. Launching the Asynchronous GUI Interface
+
+To launch the multi-threaded desktop GUI for automated identifier mapping:
+
+```bash
+python id_mapping.py
+
+```
 
 ---
 
-# 📚 References
+## Academic Team and Project Contributions
 
-1. Ritz et al., *PathLinker: multiple routing of pathways from diverse signaling networks*, 2016.
-2. Hagberg et al., *Exploring network structure, dynamics, and function using NetworkX*, 2008.
-3. Kanehisa & Goto, *KEGG: Kyoto Encyclopedia of Genes and Genomes*, 2000.
-4. UniProt Consortium, *UniProt: the universal protein knowledgebase*, 2021.
+This project was developed under the academic supervision of Dr. Ibrahim Youssef, Department of Systems and Biomedical Engineering, Cairo University.
+
+### Tasks Assignment Matrix
+
+| Analysis Point / Task | Assigned Lead Investigator | Academic Identifier |
+| --- | --- | --- |
+| **Single Protein Neighborhood Extraction** | Basma Mohamed | ID: 9230281 |
+| **Shortest Path Signal Tracking** | Rehab Marzouk | ID: 9240027 |
+| **Top 30 Hub Proteins Extraction and Visualization** | Salma Ali | ID: 9230439 |
+| **Degree Distribution and Hub Ranking** | Lyan Ahmed (You) | ID: 9220614 |
+
+### Joint Collaborative Operations
+
+All team members contributed equally to the development of the Multi-threaded ID Conversion GUI, Unweighted Adjacency Matrix Conversion, Ego Network Extraction, Pathway Enrichment Analysis via KEGG API, Dataset Preparation, and Final Report Drafting.
 
 ---
 
-# ✅ Conclusion
+## References
 
-This project demonstrates a full computational framework for analyzing biological interaction networks using graph theory and bioinformatics methodologies. By integrating topological analysis, biological enrichment, dynamic visualization, and efficient sparse computation, the pipeline transforms large-scale interactome data into meaningful biological insights suitable for research and future machine learning applications.
+* **[1] PathLinker Algorithm:** A. Ritz, et al., "PathLinker: multiple routing of pathways from diverse signaling networks," Npj Systems Biology and Applications, vol. 2, no. 1, pp. 1-10, 2016.
+* **[2] NetworkX Framework:** A. A. Hagberg, D. A. Schult, and P. J. Swart, "Exploring network structure, dynamics, and function using NetworkX," in Proceedings of the 7th Python in Science Conference, 2008, pp. 11-15.
+* **[3] KEGG Integration Resource:** M. Kanehisa and S. Goto, "KEGG: kyoto encyclopedia of genes and genomes," Nucleic Acids Research, vol. 28, no. 1, pp. 27-30, 2000.
+```
