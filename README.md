@@ -184,13 +184,15 @@ This project was developed under the academic supervision of Dr. Ibrahim Youssef
 
 ### Tasks Assignment Matrix
 
-| Analysis Point / Task | Assigned Lead Investigator | Academic Identifier |
-| --- | --- | --- |
-| **Single Protein Neighborhood Extraction** | Basma Mohamed | ID: 9230281 |
-| **Shortest Path Signal Tracking** | Rehab Marzouk | ID: 9240027 |
-| **Top 30 Hub Proteins Extraction and Visualization** | Salma Ali | ID: 9230439 |
-| **Degree Distribution and Hub Ranking** | Lyan Ahmed (You) | ID: 9220614 |
+| Analysis Point / Task | Assigned Lead Investigator |
+| :--- | :--- |
+| **Single Protein Neighborhood Extraction** | Basma Mohamed |
+| **Shortest Path Signal Tracking** | Rehab Marzouk |
+| **Top 30 Hub Proteins Extraction and Visualization** | Salma Ali |
+| **Degree Distribution and Hub Ranking** | Lyan Ahmed (You) |
 
+### Joint Collaborative Operations
+All team members contributed equally to the development of the Multi-threaded ID Conversion GUI, Unweighted Adjacency Matrix Conversion, Ego Network Extraction, Pathway Enrichment Analysis via KEGG API, Dataset Preparation, and Final Report Drafting.
 ### Joint Collaborative Operations
 
 All team members contributed equally to the development of the Multi-threaded ID Conversion GUI, Unweighted Adjacency Matrix Conversion, Ego Network Extraction, Pathway Enrichment Analysis via KEGG API, Dataset Preparation, and Final Report Drafting.
