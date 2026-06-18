@@ -110,10 +110,10 @@ Below is the structured empirical results gallery showcasing the topological mod
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/b2f4fd1f-3fc5-4c14-aaf4-e1d60a70605c" alt="Top 30 Hub Proteins Network" width="100%" />
+      <img src="https://github.com/user-attachments/assets/b2f4fd1f-3fc5-4c14-aaf4-e1d60a70605c" alt="Top 30 Hub Proteins Network" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/28b163ec-12f2-492a-a8b3-6cc7995d4e24" alt="Ego Network Visual Representation" width="100%" />
+      <img src="https://github.com/user-attachments/assets/28b163ec-12f2-492a-a8b3-6cc7995d4e24" alt="Ego Network Visual Representation" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
   </tr>
   <tr>
@@ -131,10 +131,10 @@ Below is the structured empirical results gallery showcasing the topological mod
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/a0fd34b6-429d-4e2b-9b56-90eb5c299c32" alt="KEGG Pathway Enrichment Map" width="100%" />
+      <img src="https://github.com/user-attachments/assets/a0fd34b6-429d-4e2b-9b56-90eb5c299c32" alt="KEGG Pathway Enrichment Map" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/b2ef93fa-5523-4513-bcd2-2ca0c60d59af" alt="Acyclic Shortest Path Isolation" width="100%" />
+      <img src="https://github.com/user-attachments/assets/b2ef93fa-5523-4513-bcd2-2ca0c60d59af" alt="Acyclic Shortest Path Isolation" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
   </tr>
   <tr>
@@ -152,10 +152,10 @@ Below is the structured empirical results gallery showcasing the topological mod
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/dc417c0b-f659-4f51-816a-ee9e8a7b93d2" alt="Directed Interaction Neighborhood Map" width="100%" />
+      <img src="https://github.com/user-attachments/assets/dc417c0b-f659-4f51-816a-ee9e8a7b93d2" alt="Directed Interaction Neighborhood Map" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
     <td width="50%" valign="top">
-      <img src="https://github.com/user-attachments/assets/dd1f2b85-03d8-4c4c-b39e-a5078aa2a677" alt="Degree Frequency Distribution Histogram" width="100%" />
+      <img src="https://github.com/user-attachments/assets/dd1f2b85-03d8-4c4c-b39e-a5078aa2a677" alt="Degree Frequency Distribution Histogram" style="width: 100%; height: 100%; object-fit: cover;" />
     </td>
   </tr>
   <tr>
@@ -173,7 +173,7 @@ Below is the structured empirical results gallery showcasing the topological mod
         <tr>
           <td valign="top">
             <p align="center"><b>7. Asynchronous Multi-Threaded Identifier Mapper GUI</b></p>
-            <img src="https://github.com/user-attachments/assets/3f43455f-f8a7-419f-96b4-2386fefafeca" alt="Developed Tkinter GUI Client" width="100%" />
+            <img src="https://github.com/user-attachments/assets/3f43455f-f8a7-419f-96b4-2386fefafeca" alt="Developed Tkinter GUI Client" style="width: 100%; height: 100%; object-fit: cover;" />
             <p align="center"><i>The developed Tkinter GUI dynamically mapping batch UniProt IDs to standardized Gene Names via the UniProt REST API.</i></p>
           </td>
         </tr>
