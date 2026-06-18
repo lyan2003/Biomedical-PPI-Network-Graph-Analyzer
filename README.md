@@ -200,7 +200,6 @@ All team members contributed equally to the development of the Multi-threaded ID
 
 ## References
 
-* **[1] PathLinker Algorithm:** A. Ritz, et al., "PathLinker: multiple routing of pathways from diverse signaling networks," Npj Systems Biology and Applications, vol. 2, no. 1, pp. 1-10, 2016.
-* **[2] NetworkX Framework:** A. A. Hagberg, D. A. Schult, and P. J. Swart, "Exploring network structure, dynamics, and function using NetworkX," in Proceedings of the 7th Python in Science Conference, 2008, pp. 11-15.
-* **[3] KEGG Integration Resource:** M. Kanehisa and S. Goto, "KEGG: kyoto encyclopedia of genes and genomes," Nucleic Acids Research, vol. 28, no. 1, pp. 27-30, 2000.
-```
+* **[1] PathLinker Algorithm:** A. Ritz, et al., "[PathLinker: multiple routing of pathways from diverse signaling networks](https://doi.org/10.1038/npjsba.2016.2)," *npj Systems Biology and Applications*, vol. 2, no. 1, pp. 1-10, 2016.
+* **[2] NetworkX Framework:** A. A. Hagberg, D. A. Schult, and P. J. Swart, "[Exploring network structure, dynamics, and function using NetworkX](https://networkx.org/)," in *Proceedings of the 7th Python in Science Conference*, 2008, pp. 11-15.
+* **[3] KEGG Integration Resource:** M. Kanehisa and S. Goto, "[KEGG: kyoto encyclopedia of genes and genomes](https://doi.org/10.1093/nar/28.1.27)," *Nucleic Acids Research*, vol. 28, no. 1, pp. 27-30, 2000.
